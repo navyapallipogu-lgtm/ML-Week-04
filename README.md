@@ -102,7 +102,19 @@ The following cases were tested:
 All boundary tests completed successfully. Empty input was handled using a ValueError.
 
 ## 10. Observation
+
 The shallow Decision Tree performed poorly because it was too simple. The unrestricted tree fitted the training data perfectly. Depth 3 achieved the best cross-validation Macro F1 among the tested depths.
+
+### Classification Error Analysis
+
+During 5-fold cross-validation, 13 incorrect predictions were identified.
+
+One example:
+- Sample Index: 16
+- Actual Class: class_0
+- Predicted Class: class_1
+
+**Explanation:** The Decision Tree incorrectly classified one class_0 sample as class_1. This may happen because the features of the two classes have similar values, making them difficult to distinguish.
 
 No classification errors were found in the final test dataset.
 
