@@ -11,6 +11,7 @@ from sklearn.model_selection import (
     train_test_split,
     StratifiedKFold,
     cross_val_score,
+    cross_val_predict,
     GridSearchCV
 )
 from sklearn.tree import DecisionTreeClassifier
@@ -92,7 +93,34 @@ for depth in [1, 3, 5]:
         f"Fold Scores = {np.round(scores, 4)}, "
         f"Mean Macro F1 = {scores.mean():.4f}"
     )
+# 3A. Cross-Validation Classification Error Analysis
+print("\nCross-Validation Error Analysis")
 
+cv_predictions = cross_val_predict(
+    DecisionTreeClassifier(
+        max_depth=3,
+        random_state=42
+    ),
+    X_train,
+    y_train,
+    cv=cv
+)
+
+wrong_cv_indices = np.where(y_train != cv_predictions)[0]
+
+if len(wrong_cv_indices) == 0:
+    print("No classification errors found in cross-validation.")
+else:
+    index = wrong_cv_indices[0]
+
+    actual = wine.target_names[y_train[index]]
+    predicted = wine.target_names[cv_predictions[index]]
+
+    print("Example CV Error:")
+    print("Sample Index:", index)
+    print("Actual Class:", actual)
+    print("Predicted Class:", predicted)
+    print("Total CV Errors:", len(wrong_cv_indices))
 # 4. Compare shallow and unrestricted trees
 print("\nShallow vs Unrestricted Tree")
 
